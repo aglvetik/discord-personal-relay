@@ -1,0 +1,25 @@
+[Unit]
+Description=Discord Personal Automation Relay
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=discordrelay
+Group=discordrelay
+WorkingDirectory=/opt/discord-personal-relay
+Environment=NODE_ENV=production
+EnvironmentFile=/opt/discord-personal-relay/.env
+ExecStart=/usr/bin/env node dist/index.js
+Restart=always
+RestartSec=5
+TimeoutStopSec=30
+KillSignal=SIGTERM
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=full
+ReadWritePaths=/opt/discord-personal-relay/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SERVICE_NAME="${SERVICE_NAME:-discord-personal.service}"
+
+sudo systemctl start "${SERVICE_NAME}"
+sudo systemctl status "${SERVICE_NAME}" --no-pager
